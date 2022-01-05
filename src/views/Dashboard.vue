@@ -10,7 +10,9 @@
 
     <dashboard-add-widgets-sidepanel
         :visible="sidePanelState == 'addWidgets'"
-        @addWidget="addWidget">
+        @addWidget="addWidget"
+        @cancel-add-widgets="cancelAddWidgets"
+    >
     </dashboard-add-widgets-sidepanel>
 
     <b-button-toolbar>
@@ -73,7 +75,6 @@ export default {
       this.grid.addWidget(newWidget);
     },
 
-
     /** Side-Panel methods **/
     cancelDashboardEinstellungen: function() {
       this.sidePanelState = "closed";
@@ -83,6 +84,9 @@ export default {
     },
     openAddWidgets: function () {
       this.sidePanelState = "addWidgets";
+    },
+    cancelAddWidgets: function () {
+      this.sidePanelState = "closed";
     }
   }
 }

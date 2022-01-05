@@ -13,7 +13,7 @@
     </div>
     <template #footer="{ hide }">
       <div class="d-flex bg-dark text-light align-items-center px-3 py-2">
-        <b-button size="md" variant="info" @click="hide">Abbrechen</b-button>
+        <b-button size="md" variant="info" @click="$emit('cancel-add-widgets')">Abbrechen</b-button>
         <b-button size="md" variant="info" @click="hide">Speichern</b-button>
       </div>
     </template>
