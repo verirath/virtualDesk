@@ -72,6 +72,9 @@ export default {
     addWidget: function(newWidget) {
       this.grid.addWidget(newWidget);
     },
+
+
+    /** Side-Panel methods **/
     cancelDashboardEinstellungen: function() {
       this.sidePanelState = "closed";
     },
