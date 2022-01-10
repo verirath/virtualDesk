@@ -12,29 +12,27 @@ export default {
         datasets: [{
           label: 'Work',
           data: [8, 8, 8, 8, 5, 0, 0],
-          backgroundColor: '#2554FF',
+          backgroundColor: '#0099cc',
         },
-          {
-            label: 'Gaming',
-            data: [4, 1, 0, 0, 0, 11, 9],
-            backgroundColor: '#003f5c',
-
-          },
-          {
-            label: 'Health',
-            data: [2, 0, 2, 0, 2, 0, 2],
-            backgroundColor: '#2f4b7c',
-          },
           {
             label: 'Social media',
             data: [2, 2, 2, 3, 1, 3, 3],
-            backgroundColor: '#665191',
-
+            backgroundColor: '#808080',
           },
           {
             label: 'Programming',
-            data: [0, 0, 4, 5, 6, 2, 0],
-            backgroundColor: '#665191',
+            data: [4, 5, 4, 5, 6, 2, 1.5],
+            backgroundColor: '#006080',
+          },
+          {
+            label: 'Health',
+            data: [2, 0, 2, 0, 2, 1, 2],
+            backgroundColor: '#990099',
+          },
+          {
+            label: 'Gaming',
+            data: [0, 0, 0, 0, 0, 11, 9],
+            backgroundColor: '#248f24',
           },
         ]
       },
