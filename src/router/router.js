@@ -19,7 +19,12 @@ const routes = [
     path: '/statistics',
     name: 'Statistics',
     component: () => import('../views/Statistics.vue')
-  }
+  },
+  {
+    path: '/bar',
+    name: 'Bar',
+    component: () => import('../views/Statistics.vue')
+  },
 ]
 
 const router = new VueRouter({
