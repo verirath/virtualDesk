@@ -1,6 +1,6 @@
 <template>
   <div id="dashboard">
-    <div class="grid-stack"></div>
+    <div class="grid-stack"><CalendarWidget></CalendarWidget></div>
     <dashboard-einstellungen-sidepanel
         :visible="sidePanelState == 'dashboardEinstellungenOpened'"
         @cancel-dashboard-einstellungen="cancelDashboardEinstellungen"
@@ -42,11 +42,12 @@ import { GridStack } from "gridstack";
 import "gridstack/dist/h5/gridstack-dd-native";
 import DashboardEinstellungenSidepanel from "../components/side-panel/dashboard-einstellungen-sidepanel";
 import DashboardAddWidgetsSidepanel from "../components/side-panel/dashboard-add-widgets-sidepanel";
+import CalendarWidget from "../components/widgets/CalendarWidget";
 
 
 export default {
   name: "DashboardKonfig",
-  components: {DashboardAddWidgetsSidepanel, DashboardEinstellungenSidepanel},
+  components: {CalendarWidget, DashboardAddWidgetsSidepanel, DashboardEinstellungenSidepanel},
   data() {
     return {
       grid:null,

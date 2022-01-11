@@ -8,6 +8,7 @@
     </div>
     <div class="grid-stack-item">
       <div class="custom-grid-stack-item-content">
+        <calendar></calendar>
         <clock></clock>
       </div>
     </div>
