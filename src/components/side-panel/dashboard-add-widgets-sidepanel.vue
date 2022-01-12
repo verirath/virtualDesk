@@ -8,8 +8,12 @@
     </div>
     <div class="grid-stack-item">
       <div class="custom-grid-stack-item-content">
-        <calendar></calendar>
         <clock></clock>
+      </div>
+    </div>
+    <div class="grid-stack-item">
+      <div class="custom-grid-stack-item-content">
+        <SearchBarWidget></SearchBarWidget>
       </div>
     </div>
     <template #footer="{ hide }">
@@ -23,9 +27,11 @@
 
 <script>
 import Clock from "../widgets/clock";
+import SearchBarWidget from "../widgets/Search-bar";
+
 export default {
   name: "dashboard-add-widgets-sidepanel",
-  components: {Clock},
+  components: {SearchBarWidget, Clock},
   props: {
     visible: {
       type: Boolean

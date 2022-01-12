@@ -4,10 +4,10 @@
       <mdb-container>
         <mdb-row>
           <mdb-col col="1">
-            <b-icon icon="search" aria-hidden="true">
+            <b-icon icon="search">
             </b-icon>
           </mdb-col>
-          <mdb-col col="4">
+          <mdb-col col="4" class = "active-black">
             <mdb-input type="text" placeholder="Search" aria-label="Search" class="mr-sm-2">
             </mdb-input>
           </mdb-col>
@@ -29,4 +29,11 @@ export default {
 </script>
 
 <style>
+.active-black input[type=text]:focus:not([readonly]) {
+  border: 1px solid dimgrey;
+  box-shadow: 0 1px 0 0 #ffffff;
+}
 </style>
+
+
+
