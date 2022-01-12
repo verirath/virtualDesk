@@ -1,0 +1,44 @@
+<template>
+  <div>
+  <b-container fluid class="Row">
+    <b-row >
+      <b-col style="font-family:'Share Tech Mono', monospace; size: 20px ">Favorites</b-col>
+    </b-row>
+    <br>
+    <b-row >
+      <b-col>
+        <img src="../../assets/discord.png" alt="Discord" height="27px" width="33px"/>
+      </b-col>
+      <b-col>
+        <img class="Picture" src="../../assets/chrome.png" alt="Chrome" height="30px" width="30px"/>
+      </b-col>
+      <b-col>
+        <img class="Picture" src="../../assets/IntelliJ_IDEA_Icon.svg.png" alt="IntelliJ" height="30px" width="30px"/>
+      </b-col>
+      <b-col>
+        <img class="Picture" src="../../assets/Word-logo.svg.png" alt="Microsoft-Word" height="26px" width="28px"/>
+      </b-col>
+      <b-col>
+        <img class="Picture" src="../../assets/spotify.png" alt="Spotify" height="23px" width="70px"/>
+      </b-col>
+    </b-row>
+    <br>
+    </b-container>
+  </div>
+</template>
+
+<script>
+export default {
+  name: "Favorites"
+}
+</script>
+
+<style scoped>
+
+.Row:first-of-type {
+  border: solid black 1px;
+  width: 500px;
+  background-color: rgba(250, 205 , 145, 0.59);
+}
+
+</style>
