@@ -1,8 +1,12 @@
 <template>
+  <div class="grid-stack-item">
+    <div class="custom-grid-stack-item-content">
   <div id="clock">
     <p class="date">{{ date }}</p>
     <p class="time">{{ time }}</p>
-    <p class="text">DIGITAL CLOCK Title</p>
+    <p class="text">{{ title }}</p>
+  </div>
+    </div>
   </div>
 </template>
 
@@ -21,6 +25,11 @@ export default {
       timerID:setInterval(this.updateTime, 1000),
       time: '',
       date: ''
+    }
+  },
+  props: {
+    title: {
+      type: String
     }
   },
   methods: {
@@ -65,7 +74,7 @@ export default {
   .text {
     letter-spacing: 0.1em;
     font-size: 12px;
-    padding: 20px 0 0;
+    padding: 10px 0 0;
   }
 
 </style>
