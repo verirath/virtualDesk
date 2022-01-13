@@ -46,12 +46,13 @@ export default {
 
     this.renderChart(
         {
+          id:"Chart"+Math.random(),
           labels: ["Work", "Social media", "Programming", "Health", "Gaming"],
           position: 'right',
           datasets: [
             {
               backgroundColor: [this.gradient, this.gradient2, this.gradient3, this.gradient4, this.gradient5,  "#00D8FF"],
-              data: [8, 2, 4, 2, 0] //Monday
+              data: this.data //Monday
               //data: [8, 2, 5, 0, 0] //Tuesday
               //data: [8, 2, 4, 2, 0] //Wednesday
               //data: [8, 3, 5, 0, 0] //Thursday
@@ -64,6 +65,11 @@ export default {
         { responsive: true, maintainAspectRatio: false }
 
     );
+  },
+  props: {
+    data: {
+      type: Array
+    }
   }
 };
 </script>
