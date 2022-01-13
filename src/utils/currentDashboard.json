@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "x": 3,
+      "y": 5,
+      "h": 3,
+      "w": 3,
+      "widgetType": "clock",
+      "options": {
+        "title": "Default Clock"
+      }
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "h": 2,
+      "w": 10,
+      "widgetType": "Favorites"
+    }
+  ]
+}

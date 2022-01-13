@@ -3,6 +3,8 @@
   <div>
     <h1>This is the statistics page</h1>
     <p>CHARTS:</p>
+
+
     <statistics></statistics>
     <searchBarWidget></searchBarWidget>
     <Favorites></Favorites>

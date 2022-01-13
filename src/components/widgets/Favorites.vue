@@ -16,20 +16,25 @@
         <img class="Picture" src="../../assets/IntelliJ_IDEA_Icon.svg.png" alt="IntelliJ" height="30px" width="30px"/>
       </b-col>
       <b-col>
-        <img class="Picture" src="../../assets/Word-logo.svg.png" alt="Microsoft-Word" height="26px" width="28px"/>
+        <img class="Picture" src="../../assets/Word-logo.svg.png" alt="Microsoft-Word" height="26px" width="30px"/>
       </b-col>
       <b-col>
-        <img class="Picture" src="../../assets/spotify.png" alt="Spotify" height="23px" width="70px"/>
+        <img class="Picture" src="../../assets/spotify.png" alt="Spotify" height="25px" width="80px"/>
       </b-col>
     </b-row>
     <br>
+    <SearchBarWidget></SearchBarWidget>
+    <br>
     </b-container>
+
   </div>
 </template>
 
 <script>
+import SearchBarWidget from "./Search-bar";
 export default {
-  name: "Favorites"
+  name: "Favorites",
+  components: {SearchBarWidget}
 }
 </script>
 

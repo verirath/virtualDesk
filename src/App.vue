@@ -20,7 +20,7 @@
 }
 .grid-stack-item-content {
   text-align: center;
-  background: #18bc9c;
+  #background: #18bc9c;
 }
 
 #nav {
