@@ -12,16 +12,17 @@
 
         </div>
         <div class="col">
-          <b-label for="days">Select a day for detailled information:   </b-label>
-          <b-select name="days" id="days" v-model="selectedDay" bg-variant="dark" class="form-select form-select-sm ">
-            <option value="monday" selected>Monday</option>
-            <option value="tuesday">Tuesday</option>
-            <option value="wednesday">Wednesday</option>
-            <option value="thursday">Thursday</option>
-            <option value="friday">Friday</option>
-            <option value="saturday">Saturday</option>
-            <option value="sunday">Sunday</option>
-          </b-select>
+          <b-form-group label="Select a day for detailled information:">
+            <b-select name="days" id="days" v-model="selectedDay" bg-variant="dark" class="form-select form-select-sm">
+              <option value="monday" selected>Monday</option>
+              <option value="tuesday">Tuesday</option>
+              <option value="wednesday">Wednesday</option>
+              <option value="thursday">Thursday</option>
+              <option value="friday">Friday</option>
+              <option value="saturday">Saturday</option>
+              <option value="sunday">Sunday</option>
+            </b-select>
+          </b-form-group>
         </div>
         <div class="col">
         </div>
