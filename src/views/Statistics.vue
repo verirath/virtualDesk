@@ -6,11 +6,10 @@
     <statistics></statistics>
     <br>
     <hr style="height: 3px; color: dimgrey">
-    <p>Day: </p>
-    <label for="days">Select a day for detailled information:</label>
+    <label for="days">Select a day for detailled information:   </label>
     <select name="days" id="days" v-model="selectedDay" >
-      <option value="monday">Monday</option>
-      <option value="tuesday" selected>Tuesday</option>
+      <option value="monday" selected>Monday</option>
+      <option value="tuesday">Tuesday</option>
       <option value="wednesday">Wednesday</option>
       <option value="thursday">Thursday</option>
       <option value="friday">Friday</option>
@@ -19,13 +18,13 @@
     </select>
 
     <div>
-        <Pie id="Montag" :data="montag"></Pie>
-        <Pie id="Dienstag" :data="dienstag"></Pie>
-        <Pie id="Mittwoch" :data="mittwoch"></Pie>
-        <Pie id="Donnerstag" :data="donnerstag"></Pie>
-        <Pie id="Freitag" :data="freitag"></Pie>
-        <Pie id="Samstag" :data="samstag"></Pie>
-        <Pie id="Sonntag" :data="sonntag"></Pie>
+        <Pie id="Montag" :data="montag" v-show="selectedDay==='monday'" style="height: 400px"></Pie>
+        <Pie id="Dienstag" :data="dienstag" v-show="selectedDay==='tuesday'" style="height: 400px"></Pie>
+        <Pie id="Mittwoch" :data="mittwoch" v-show="selectedDay==='wednesday'" style="height: 400px"></Pie>
+        <Pie id="Donnerstag" :data="donnerstag" v-show="selectedDay==='thursday'" style="height: 400px"></Pie>
+        <Pie id="Freitag" :data="freitag" v-show="selectedDay==='friday'" style="height: 400px"></Pie>
+        <Pie id="Samstag" :data="samstag" v-show="selectedDay==='saturday'" style="height: 400px"></Pie>
+        <Pie id="Sonntag" :data="sonntag" v-show="selectedDay==='sunday'" style="height: 400px"></Pie>
     </div>
 
     <b-button-toolbar>
@@ -44,8 +43,8 @@
 
 <script>
 
-import Statistics from "../components/side-panel/statistics";
-import Pie from "../components/side-panel/Pie";
+import Statistics from "../components/charts/statistics";
+import Pie from "../components/charts/Pie";
 
 
 export default {
@@ -65,9 +64,6 @@ export default {
       sonntag: [0, 5, 1.5, 2, 9],
     }
   },
-
-
-
 }
 </script>
 
@@ -76,5 +72,6 @@ export default {
   text-decoration: none;
   color: inherit;
 }
+
 
 </style>

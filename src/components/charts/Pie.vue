@@ -52,13 +52,7 @@ export default {
           datasets: [
             {
               backgroundColor: [this.gradient, this.gradient2, this.gradient3, this.gradient4, this.gradient5,  "#00D8FF"],
-              data: this.data //Monday
-              //data: [8, 2, 5, 0, 0] //Tuesday
-              //data: [8, 2, 4, 2, 0] //Wednesday
-              //data: [8, 3, 5, 0, 0] //Thursday
-              //data: [5, 1, 6, 2, 0] //Friday
-              //data: [0, 4, 2, 1, 11] //Saturday
-              //data: [0, 5, 1.5, 2, 9] //Sunday
+              data: this.data
             }
           ]
         },
