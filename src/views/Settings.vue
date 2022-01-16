@@ -12,7 +12,5 @@ export default {
       bgColor: null
     }
   },
-  components: {
-  },
 }
 </script>

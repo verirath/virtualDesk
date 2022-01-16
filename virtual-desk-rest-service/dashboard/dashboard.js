@@ -1,40 +1,20 @@
-let dashboardDB;
-
-module.exports = (injectedDashboardDB) => {
-    dashboardDB = injectedDashboardDB;
+module.exports = () => {
 
     return {
-        getDashboards: getDashboards,
-        getDashboardByID: getDashboardByID
+        saveCurrentDashboard: saveCurrentDashboard
     };
 };
+const fs = require('fs');
+const fileName = '../src/utils/currentDashboard.json';
 
-function getDashboards(req, res) {
-    dashboardDB.getDashboards((response) => {
-            sendResponse(
-                res,
-                response,
-                response.error
-            );
+function saveCurrentDashboard(req, res) {
+    let newConfig = req.body;
+    fs.writeFile(fileName, JSON.stringify(newConfig), err => {
+        if (err) {
+            console.error(err)
+            res.send("")
+        } else {
+            res.send("")
         }
-    );
-}
-
-function getDashboardByID(req, res) {
-    dashboardDB.getDashboardById(req.params.id, (response) => {
-            sendResponse(
-                res,
-                response,
-                response.error
-            );
-        }
-    );
-}
-
-
-function sendResponse(res, message, error) {
-    res.status(error !== undefined ? 400 : 200).json({
-        message: message,
-        error: error,
-    });
+    })
 }

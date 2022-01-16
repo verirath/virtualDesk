@@ -5,6 +5,7 @@
     <p class="date">{{ date }}</p>
     <p class="time">{{ time }}</p>
     <p class="text">{{ title }}</p>
+    <b-icon icon="pencil-fill" aria-hidden="true"></b-icon>
   </div>
     </div>
   </div>

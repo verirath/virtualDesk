@@ -1,37 +1,49 @@
 <template>
   <b-sidebar id="dashboard-add-widget-sidebar" title="Widgets hinzufügen" right shadow bg-variant="secondary" no-header-close :visible="visible">
+    <br>
     <p>
       Widgets can be added by clicking on them. The widget will be added wherever it fits. Widgets can be moved by drag and drop.
     </p>
-    <div class="px-3 py-2">
-      <b-button variant="info" @click="addNewWidget()">Add Sample Widget</b-button>
-    </div>
-    <div class="grid-stack-item">
-      <div class="custom-grid-stack-item-content">
-        <clock></clock>
-      </div>
-    </div>
-    <div class="grid-stack-item">
-      <div class="custom-grid-stack-item-content">
-        <SearchBarWidget></SearchBarWidget>
-      </div>
-    </div>
-    <template #footer="{ hide }">
+    <br>
+    <b-container fluid class="Row">
+      <b-row class="addableWidget">
+        <b-col>
+          <b-btn variant="outline-info" @click="addNewClockWidget()">
+            <b-icon icon="clock" variant="warning" class="widgetIcons"></b-icon>
+            Add a clock Widget
+          </b-btn>
+        </b-col>
+      </b-row>
+      <b-row class="addableWidget">
+        <b-col>
+          <b-btn variant="outline-info" @click="addNewCalendarWidget()">
+            <b-icon icon="calendar" variant="warning" class="widgetIcons"></b-icon>
+            Add a Calendar Widget
+          </b-btn>
+        </b-col>
+      </b-row>
+      <b-row class="addableWidget">
+        <b-col>
+          <b-btn variant="outline-info" @click="addNewFavoritesWidget()">
+            <b-icon icon="app-indicator" variant="warning" class="widgetIcons"></b-icon>
+            Add a Favorites Widget
+          </b-btn>
+        </b-col>
+      </b-row>
+    </b-container>
+
+    <template #footer>
       <div class="d-flex bg-dark text-light align-items-center px-3 py-2">
-        <b-button size="md" variant="info" @click="$emit('cancel-add-widgets')">Abbrechen</b-button>
-        <b-button size="md" variant="info" @click="hide">Speichern</b-button>
+        <b-button size="md" variant="info" @click="$emit('cancel-add-widgets')">Close</b-button>
       </div>
     </template>
   </b-sidebar>
 </template>
 
 <script>
-import Clock from "../widgets/clock";
-import SearchBarWidget from "../widgets/Search-bar";
-
 export default {
   name: "dashboard-add-widgets-sidepanel",
-  components: {SearchBarWidget, Clock},
+  components: {},
   props: {
     visible: {
       type: Boolean
@@ -43,20 +55,42 @@ export default {
     }
   },
   methods: {
-    addNewWidget: function () {
+    addNewClockWidget: function () {
       const node = {
-        x: Math.round(12 * Math.random()),
-        y: Math.round(5 * Math.random()),
-        w: Math.round(1 + 3 * Math.random()),
-        h: Math.round(1 + 3 * Math.random()),
+        autoPosition:true,
+        minW: 2,
+        minH: 3
       };
-      node.id = node.content = String("Sample Widget " + this.count++);
-      this.$emit('addWidget', node);
+      node.id = 'clock';
+      this.$emit('addClock', node);
     },
+    addNewCalendarWidget: function () {
+      const node = {
+        autoPosition:true,
+        minW: 6,
+        minH: 5
+      };
+      node.id = 'kalendar';
+      this.$emit('addCalendar', node);
+    },
+    addNewFavoritesWidget: function () {
+      const node = {
+        autoPosition:true,
+        minW: 3,
+        minH: 3
+      };
+      node.id = 'favorites';
+      this.$emit('addFavorites', node);
+    }
   },
 }
 </script>
 
 <style scoped>
-
+.addableWidget {
+  margin-bottom: 20px;
+}
+.widgetIcons {
+  margin-right: 5px;
+}
 </style>

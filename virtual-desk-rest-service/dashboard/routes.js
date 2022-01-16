@@ -1,6 +1,5 @@
 module.exports = (router, dashboard) => {
-    router.get("/dashboard_templates", dashboard.getDashboards);
-    router.get("/dashboard", dashboard.getDashboards);
+    router.post("/saveCurrentDashboard", dashboard.saveCurrentDashboard);
 
     return router;
 };

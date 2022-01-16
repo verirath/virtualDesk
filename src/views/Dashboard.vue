@@ -1,6 +1,6 @@
 <template>
   <div id="dashboard">
-    <div class="grid-stack">
+    <div class="grid-stack"></div>
       <b-button-toolbar class="dashboardToolbar">
         <b-button-group class="mr-1">
           <b-button size="lg" class="mb-2">
@@ -18,17 +18,20 @@
           </b-button>
         </b-button-group>
       </b-button-toolbar>
-    </div>
     <dashboard-einstellungen-sidepanel
         :visible="sidePanelState == 'dashboardEinstellungenOpened'"
+        @save-current-dashboard="saveCurrentGrid"
         @cancel-dashboard-einstellungen="cancelDashboardEinstellungen"
+        @reset-dashboard="resetDashboard"
         @open-add-widgets="openAddWidgets"
     >
     </dashboard-einstellungen-sidepanel>
 
     <dashboard-add-widgets-sidepanel
         :visible="sidePanelState == 'addWidgets'"
-        @addWidget="addWidget"
+        @addClock="addNewClockWidget"
+        @addCalendar="addNewCalendarWidget"
+        @addFavorites="addNewFavoritesWidget"
         @cancel-add-widgets="cancelAddWidgets"
     >
     </dashboard-add-widgets-sidepanel>
@@ -48,6 +51,8 @@ import DashboardAddWidgetsSidepanel from "../components/side-panel/dashboard-add
 import dashboardKonfig from '../utils/currentDashboard.json';
 import clock from "../components/widgets/clock";
 import Favorites from "../components/widgets/Favorites";
+import CalendarWidget from "../components/widgets/CalendarWidget";
+import axios from "axios";
 
 
 
@@ -91,6 +96,8 @@ export default {
           y: item.y,
           h: item.h,
           w: item.w,
+          minW: item.minW,
+          minH: item.minW
         };
         node.id = item.widgetType;
         let instance;
@@ -98,8 +105,11 @@ export default {
           case "clock":
             instance = this.addClockWidget(item);
             break;
-          case "Favorites":
+          case "favorites":
               instance = this.addFavoritesWidget();
+              break;
+          case "kalendar":
+              instance = this.addCalendarWidget();
               break;
         }
         this.grid.addWidget(instance.$el, node);
@@ -108,6 +118,9 @@ export default {
     this.disableGrid();
   },
   methods: {
+    resetDashboard: function() {
+      this.grid.removeAll();
+    },
     /** Side-Panel methods **/
     cancelDashboardEinstellungen: function() {
       this.sidePanelState = "closed";
@@ -121,13 +134,43 @@ export default {
       this.sidePanelState = "addWidgets";
     },
     cancelAddWidgets: function () {
-      this.sidePanelState = "closed";
-      this.disableGrid();
+      this.sidePanelState = "dashboardEinstellungenOpened";
+    },
+    saveCurrentGrid: async function () {
+      let items = this.grid.getGridItems();
+      let json = {
+        "items": []
+      }
+      for (let i = 0; i < items.length; i++) {
+        let item = items[i].gridstackNode;
+        json.items.push({
+          x: item.x,
+          y: item.y,
+          w: item.w,
+          h: item.h,
+          minW: item.minW,
+          minH: item.minW,
+          widgetType: item.id
+        });
+      }
+      console.log(json);
+      const response = await axios.post("http://127.0.0.1:3000/dashboard/saveCurrentDashboard", json);
+      console.log(response);
+      this.cancelDashboardEinstellungen();
     },
 
     /** Grid methods **/
-    addWidget: function(newWidget) {
-      this.grid.addWidget(newWidget);
+    addNewClockWidget: function(newWidget) {
+      let instance = this.addClockWidget({options: {title: "Default Clock Title"}});
+      this.grid.addWidget(instance.$el, newWidget);
+    },
+    addNewCalendarWidget: function(newWidget) {
+      let instance = this.addCalendarWidget();
+      this.grid.addWidget(instance.$el, newWidget);
+    },
+    addNewFavoritesWidget: function(newWidget) {
+      let instance = this.addFavoritesWidget();
+      this.grid.addWidget(instance.$el, newWidget);
     },
     disableGrid: function() {
       this.grid.enableMove(false);
@@ -140,13 +183,21 @@ export default {
     addClockWidget: function(item) {
       let clockComponent = Vue.extend(clock);
       let instance = new clockComponent();
-      instance.title = item.options.title;
+      if(item.options) {
+        instance.title = item.options.title;
+      }
       instance.$mount();
       return instance;
     },
     addFavoritesWidget: function() {
       let favoritesComponent = Vue.extend(Favorites);
       let instance = new favoritesComponent();
+      instance.$mount();
+      return instance;
+    },
+    addCalendarWidget: function() {
+      let calendarComponent = Vue.extend(CalendarWidget);
+      let instance = new calendarComponent();
       instance.$mount();
       return instance;
     }
