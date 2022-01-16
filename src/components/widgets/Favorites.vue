@@ -9,19 +9,19 @@
         </b-row>
         <br>
         <b-row >
-          <b-col>
+          <b-col class="favorite">
             <img src="../../assets/discord.png" alt="Discord" height="27px" width="33px"/>
           </b-col>
-          <b-col>
+          <b-col class="favorite">
             <img class="Picture" src="../../assets/chrome.png" alt="Chrome" height="30px" width="30px"/>
           </b-col>
-          <b-col>
+          <b-col class="favorite">
             <img class="Picture" src="../../assets/IntelliJ_IDEA_Icon.svg.png" alt="IntelliJ" height="30px" width="30px"/>
           </b-col>
-          <b-col>
+          <b-col class="favorite">
             <img class="Picture" src="../../assets/Word-logo.svg.png" alt="Microsoft-Word" height="26px" width="30px" @click="startWord()"/>
           </b-col>
-          <b-col>
+          <b-col class="favorite">
             <img class="Picture" src="../../assets/spotify.png" alt="Spotify" height="25px" width="80px"/>
           </b-col>
         </b-row>
@@ -61,6 +61,9 @@ export default {
   border: solid black 1px;
   width: 500px;
   background-color: rgba(250, 205 , 145, 0.59);
+}
+.favorite:hover {
+  background-color: rgba(134, 95, 44, 0.59);
 }
 
 </style>
