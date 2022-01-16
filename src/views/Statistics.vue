@@ -43,21 +43,19 @@
       <b-button-group class="mr-1">
         <b-button size="lg" class="mb-2">
           <router-link to="/" class="toolbarRouterButton">
-            <b-icon icon="back" aria-hidden="true"></b-icon>
+            <b-icon icon="house" aria-hidden="true"></b-icon>
           </router-link>
         </b-button>
       </b-button-group>
     </b-button-toolbar>
 
   </div>
-
 </template>
 
 <script>
 
 import Statistics from "../components/charts/statistics";
 import Pie from "../components/charts/Pie";
-
 
 export default {
   components: {
@@ -78,12 +76,9 @@ export default {
   },
 }
 </script>
-
 <style scoped>
 .toolbarRouterButton {
   text-decoration: none;
   color: inherit;
 }
-
-
 </style>
