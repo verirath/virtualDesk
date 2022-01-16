@@ -1,9 +1,11 @@
+
 <script>
 import { Bar } from 'vue-chartjs'
 
 export default {
   name: "Statistics",
   extends: Bar,
+
   data() {
     return {
       chartData: {
@@ -12,29 +14,27 @@ export default {
         datasets: [{
           label: 'Work',
           data: [8, 8, 8, 8, 5, 0, 0],
-          backgroundColor: '#2554FF',
+          backgroundColor: "rgba(255, 0, 0, 0.25)",
         },
           {
-            label: 'Gaming',
-            data: [4, 1, 0, 0, 0, 11, 9],
-            backgroundColor: '#003f5c',
-
-          },
-          {
-            label: 'Health',
-            data: [2, 0, 2, 0, 2, 0, 2],
-            backgroundColor: '#2f4b7c',
-          },
-          {
             label: 'Social media',
-            data: [2, 2, 2, 3, 1, 3, 3],
-            backgroundColor: '#665191',
-
+            data: [2, 2, 2, 3, 1, 4, 5],
+            backgroundColor: "rgba(102, 214, 255)",
           },
           {
             label: 'Programming',
-            data: [0, 0, 4, 5, 6, 2, 0],
-            backgroundColor: '#665191',
+            data: [4, 5, 4, 5, 6, 2, 1.5],
+            backgroundColor: "rgb(0, 153, 92)",
+          },
+          {
+            label: 'Health',
+            data: [2, 0, 2, 0, 2, 1, 2],
+            backgroundColor: "rgb(179, 0, 134)",
+          },
+          {
+            label: 'Gaming',
+            data: [0, 0, 0, 0, 0, 11, 9],
+            backgroundColor: "rgb(0, 131, 179)",
           },
         ]
       },
@@ -66,6 +66,7 @@ export default {
     this.renderChart(this.chartData, this.options)
   }
 }
+
 </script>
 
 <style scoped>
