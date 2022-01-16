@@ -11,6 +11,11 @@
         <clock></clock>
       </div>
     </div>
+    <div class="grid-stack-item">
+      <div class="custom-grid-stack-item-content">
+        <SearchBarWidget></SearchBarWidget>
+      </div>
+    </div>
     <template #footer="{ hide }">
       <div class="d-flex bg-dark text-light align-items-center px-3 py-2">
         <b-button size="md" variant="info" @click="$emit('cancel-add-widgets')">Abbrechen</b-button>
@@ -22,9 +27,11 @@
 
 <script>
 import Clock from "../widgets/clock";
+import SearchBarWidget from "../widgets/Search-bar";
+
 export default {
   name: "dashboard-add-widgets-sidepanel",
-  components: {Clock},
+  components: {SearchBarWidget, Clock},
   props: {
     visible: {
       type: Boolean

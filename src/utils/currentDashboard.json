@@ -9,6 +9,13 @@
       "options": {
         "title": "Default Clock"
       }
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "h": 2,
+      "w": 10,
+      "widgetType": "Favorites"
     }
   ]
 }

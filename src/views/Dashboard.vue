@@ -1,7 +1,6 @@
 <template>
   <div id="dashboard">
     <div class="grid-stack">
-
       <b-button-toolbar class="dashboardToolbar">
         <b-button-group class="mr-1">
           <b-button size="lg" class="mb-2">
@@ -48,6 +47,9 @@ import DashboardEinstellungenSidepanel from "../components/side-panel/dashboard-
 import DashboardAddWidgetsSidepanel from "../components/side-panel/dashboard-add-widgets-sidepanel";
 import dashboardKonfig from '../utils/currentDashboard.json';
 import clock from "../components/widgets/clock";
+import Favorites from "../components/widgets/Favorites";
+
+
 
 export default {
   name: "DashboardKonfig",
@@ -95,6 +97,10 @@ export default {
         switch (item.widgetType) {
           case "clock":
             instance = this.addClockWidget(item);
+            break;
+          case "Favorites":
+              instance = this.addFavoritesWidget();
+              break;
         }
         this.grid.addWidget(instance.$el, node);
       }
@@ -137,6 +143,12 @@ export default {
       instance.title = item.options.title;
       instance.$mount();
       return instance;
+    },
+    addFavoritesWidget: function() {
+      let favoritesComponent = Vue.extend(Favorites);
+      let instance = new favoritesComponent();
+      instance.$mount();
+      return instance;
     }
   }
 }
@@ -147,6 +159,7 @@ export default {
 .grid-stack {
   background-image: url("../assets/defaultBG.png");
   width: 100vm;
+//  opacity: 0.5%;
 }
 .grid-stack-item-content {
   color: red;
