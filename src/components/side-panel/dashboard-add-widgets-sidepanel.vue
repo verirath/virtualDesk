@@ -30,6 +30,14 @@
           </b-btn>
         </b-col>
       </b-row>
+      <b-row class="addableWidget">
+      <b-col>
+        <b-btn variant="outline-info" @click="addNewStickyNoteWidget()">
+          <b-icon icon="bookmark-dash" variant="warning" class="widgetIcons"></b-icon>
+          Add a StickyNote Widget
+        </b-btn>
+      </b-col>
+      </b-row>
     </b-container>
 
     <template #footer>
@@ -81,8 +89,21 @@ export default {
       };
       node.id = 'favorites';
       this.$emit('addFavorites', node);
+    },
+    addNewStickyNoteWidget: function () {
+      const node = {
+        autoPosition:true,
+        minW: 1,
+        minH: 2
+      };
+      node.id = 'stickyNote';
+      node.color = {"background-color": this.generator()};
+      this.$emit('addStickyNote', node);
+    },
+    generator: function(){
+      return '#'+(Math.random()*0xFFFFFF<<0).toString(16);
     }
-  },
+  }
 }
 </script>
 

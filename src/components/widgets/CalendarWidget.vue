@@ -213,4 +213,16 @@ kalendar {
     color: $red;
   }
 }
+
+.kalendar > * {
+  background-color: transparent !important;
+}
+.week-navigator {
+  background-color: transparent !important;
+}.sticky-top {
+  background-color: transparent !important;
+}
+ul.kalendar-day {
+  background-color: transparent !important;
+}
 </style>

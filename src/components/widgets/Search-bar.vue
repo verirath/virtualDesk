@@ -12,7 +12,7 @@
           :get-suggestion-value="getSuggestionValue"
           :input-props="{id:'autosuggest__input', placeholder:'Search'}">
        <div slot-scope="{suggestion}" style="display: flex; align-items: center; ">
-          <div style="{ display: 'flex', color: 'black'}">{{suggestion.item.name}}</div>
+          <div style="{ display: 'flex', color: 'black'}" id="autos">{{suggestion.item.name}}</div>
   </div>
       </vue-autosuggest>
     </div>
@@ -69,6 +69,13 @@ export default {
     },
     onInputChange(text) {
       // event fired when the input changes
+      let firstLI = this.$el.getElementsByTagName("li")[0];
+      firstLI.style.display = 'flex';
+      /*if( this.$el.getElementsByTagName("input")[0].text === "") {
+        firstLI.style.display = 'none';
+
+        }*/
+
       console.log(text)
     },
     /**
@@ -105,7 +112,7 @@ li {
   margin: 0 0 0 0;
   border-radius: 5px;
   padding: 0.75rem 0 0.75rem 0.75rem;
-  display: flex;
+  display: none;
   align-items: center;
 }
 li:hover {
@@ -116,6 +123,10 @@ li:hover {
   display: flex;
   justify-content: center;
   width: 280px;
+}
+
+#autos {
+  display: block !important;
 }
 
 #autosuggest { width: 100%; display: block;}

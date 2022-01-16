@@ -32,6 +32,7 @@
         @addClock="addNewClockWidget"
         @addCalendar="addNewCalendarWidget"
         @addFavorites="addNewFavoritesWidget"
+        @addStickyNote="addNewStickyNoteWidget"
         @cancel-add-widgets="cancelAddWidgets"
     >
     </dashboard-add-widgets-sidepanel>
@@ -53,6 +54,7 @@ import clock from "../components/widgets/clock";
 import Favorites from "../components/widgets/Favorites";
 import CalendarWidget from "../components/widgets/CalendarWidget";
 import axios from "axios";
+import stickyNote from "../components/widgets/stickyNote";
 
 
 
@@ -111,6 +113,9 @@ export default {
           case "kalendar":
               instance = this.addCalendarWidget();
               break;
+          case "stickyNote":
+              instance = this.addStickyNoteWidget(item);
+              break;
         }
         this.grid.addWidget(instance.$el, node);
       }
@@ -142,8 +147,10 @@ export default {
         "items": []
       }
       for (let i = 0; i < items.length; i++) {
+
+        console.log(items);
         let item = items[i].gridstackNode;
-        json.items.push({
+        let itemToAdd = {
           x: item.x,
           y: item.y,
           w: item.w,
@@ -151,7 +158,15 @@ export default {
           minW: item.minW,
           minH: item.minW,
           widgetType: item.id
-        });
+        };
+        console.log("ELEMENT" + item.el);
+        if(item.id == "stickyNote") {
+          let data = document.getElementsByTagName("textarea")[0].value;
+          itemToAdd.options = {
+            "text": data
+          }
+        }
+        json.items.push(itemToAdd);
       }
       console.log(json);
       const response = await axios.post("http://127.0.0.1:3000/dashboard/saveCurrentDashboard", json);
@@ -162,6 +177,10 @@ export default {
     /** Grid methods **/
     addNewClockWidget: function(newWidget) {
       let instance = this.addClockWidget({options: {title: "Default Clock Title"}});
+      this.grid.addWidget(instance.$el, newWidget);
+    },
+    addNewStickyNoteWidget: function(newWidget) {
+      let instance = this.addStickyNoteWidget({color: newWidget.color});
       this.grid.addWidget(instance.$el, newWidget);
     },
     addNewCalendarWidget: function(newWidget) {
@@ -189,6 +208,18 @@ export default {
       instance.$mount();
       return instance;
     },
+    addStickyNoteWidget: function(item) {
+      let stickyNoteComponent = Vue.extend(stickyNote);
+      let instance = new stickyNoteComponent();
+      if(item.color) {
+        instance.dynamicBG = item.color;
+      }
+      if(item.options) {
+        instance.input = item.options.text;
+      }
+      instance.$mount();
+      return instance;
+    },
     addFavoritesWidget: function() {
       let favoritesComponent = Vue.extend(Favorites);
       let instance = new favoritesComponent();
@@ -208,8 +239,9 @@ export default {
 <style lang="scss" scoped>
 
 .grid-stack {
-  background-image: url("../assets/defaultBG.png");
   width: 100vm;
+  background-image: url("../assets/defaultBG.png");
+  opacity: .9;
 //  opacity: 0.5%;
 }
 .grid-stack-item-content {

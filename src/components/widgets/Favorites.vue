@@ -63,7 +63,7 @@ export default {
   background-color: rgba(250, 205 , 145, 0.59);
 }
 .favorite:hover {
-  background-color: rgba(134, 95, 44, 0.59);
+  background-color: rgba(250, 205, 145, 0.75);
 }
 
 </style>

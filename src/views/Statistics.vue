@@ -22,6 +22,8 @@
               <option value="saturday">Saturday</option>
               <option value="sunday">Sunday</option>
             </b-select>
+
+            <br>
           </b-form-group>
         </div>
         <div class="col">
