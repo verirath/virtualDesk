@@ -1,6 +1,6 @@
 <template>
   <div id="dashboard">
-    <div class="grid-stack">
+    <div class="grid-stack"></div>
       <b-button-toolbar class="dashboardToolbar">
         <b-button-group class="mr-1">
           <b-button size="lg" class="mb-2">
@@ -18,7 +18,6 @@
           </b-button>
         </b-button-group>
       </b-button-toolbar>
-    </div>
     <dashboard-einstellungen-sidepanel
         :visible="sidePanelState == 'dashboardEinstellungenOpened'"
         @cancel-dashboard-einstellungen="cancelDashboardEinstellungen"
@@ -48,6 +47,7 @@ import DashboardAddWidgetsSidepanel from "../components/side-panel/dashboard-add
 import dashboardKonfig from '../utils/currentDashboard.json';
 import clock from "../components/widgets/clock";
 import Favorites from "../components/widgets/Favorites";
+import CalendarWidget from "../components/widgets/CalendarWidget";
 
 
 
@@ -101,6 +101,9 @@ export default {
           case "Favorites":
               instance = this.addFavoritesWidget();
               break;
+          case "Kalendar":
+              instance = this.addCalendarWidget();
+              break;
         }
         this.grid.addWidget(instance.$el, node);
       }
@@ -147,6 +150,12 @@ export default {
     addFavoritesWidget: function() {
       let favoritesComponent = Vue.extend(Favorites);
       let instance = new favoritesComponent();
+      instance.$mount();
+      return instance;
+    },
+    addCalendarWidget: function() {
+      let calendarComponent = Vue.extend(CalendarWidget);
+      let instance = new calendarComponent();
       instance.$mount();
       return instance;
     }

@@ -11,11 +11,18 @@
       }
     },
     {
-      "x": 3,
-      "y": 5,
-      "h": 2,
-      "w": 10,
+      "x": 8,
+      "y": 3,
+      "h": 3,
+      "w": 4,
       "widgetType": "Favorites"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "h": 4,
+      "w": 1,
+      "widgetType": "Kalendar"
     }
   ]
 }
