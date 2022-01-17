@@ -97,7 +97,7 @@ export default {
         minH: 2
       };
       node.id = 'stickyNote';
-      node.color = {"background-color": this.generator()};
+      node.color = this.generator();
       this.$emit('addStickyNote', node);
     },
     generator: function(){

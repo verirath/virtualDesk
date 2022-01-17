@@ -56,6 +56,8 @@ import CalendarWidget from "../components/widgets/CalendarWidget";
 import axios from "axios";
 import stickyNote from "../components/widgets/stickyNote";
 
+const rgb2hex = (rgb) => `#${rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/).slice(1).map(n => parseInt(n, 10).toString(16).padStart(2, '0')).join('')}`;
+
 
 
 export default {
@@ -146,9 +148,9 @@ export default {
       let json = {
         "items": []
       }
+      let currentSticky = 0;
       for (let i = 0; i < items.length; i++) {
 
-        console.log(items);
         let item = items[i].gridstackNode;
         let itemToAdd = {
           x: item.x,
@@ -159,18 +161,20 @@ export default {
           minH: item.minW,
           widgetType: item.id
         };
-        console.log("ELEMENT" + item.el);
+
         if(item.id == "stickyNote") {
-          let data = document.getElementsByTagName("textarea")[0].value;
+          let domElement = document.getElementsByTagName("textarea")[currentSticky];
+          let data = domElement.value;
+          let color = rgb2hex(domElement.style.backgroundColor);
           itemToAdd.options = {
-            "text": data
+            "text": data,
+            "color": color
           }
+          currentSticky++;
         }
         json.items.push(itemToAdd);
       }
-      console.log(json);
-      const response = await axios.post("http://127.0.0.1:3000/dashboard/saveCurrentDashboard", json);
-      console.log(response);
+      await axios.post("http://127.0.0.1:3000/dashboard/saveCurrentDashboard", json);
       this.cancelDashboardEinstellungen();
     },
 
@@ -180,7 +184,7 @@ export default {
       this.grid.addWidget(instance.$el, newWidget);
     },
     addNewStickyNoteWidget: function(newWidget) {
-      let instance = this.addStickyNoteWidget({color: newWidget.color});
+      let instance = this.addStickyNoteWidget({options: {color: newWidget.color}});
       this.grid.addWidget(instance.$el, newWidget);
     },
     addNewCalendarWidget: function(newWidget) {
@@ -211,10 +215,10 @@ export default {
     addStickyNoteWidget: function(item) {
       let stickyNoteComponent = Vue.extend(stickyNote);
       let instance = new stickyNoteComponent();
-      if(item.color) {
-        instance.dynamicBG = item.color;
+      if(item.options.color) {
+        instance.dynamicBG = {"background-color": item.options.color};
       }
-      if(item.options) {
+      if(item.options.text) {
         instance.input = item.options.text;
       }
       instance.$mount();
