@@ -242,7 +242,6 @@ export default {
   width: 100vm;
   background-image: url("../assets/defaultBG.png");
   opacity: .9;
-//  opacity: 0.5%;
 }
 .grid-stack-item-content {
   color: red;

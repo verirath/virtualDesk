@@ -102,6 +102,7 @@ export default {
     return {
       events: [],
       calendar_settings: {
+        view_type: 'day',
         style: 'material_design',
         cell_height: 25,
         current_day: new Date(),
@@ -164,7 +165,7 @@ export default {
 $green: #00f0b5;
 $red: #f61067;
 .kalendar {
-  width: 1000px;
+  width: 400px;
   height: 350px !important;
   overflow-y: scroll;
 }
