@@ -1,0 +1,1 @@
+node virtual-desk-rest-service/index.js & npm run serve

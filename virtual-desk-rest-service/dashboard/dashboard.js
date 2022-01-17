@@ -5,7 +5,7 @@ module.exports = () => {
     };
 };
 const fs = require('fs');
-const fileName = '../src/utils/currentDashboard.json';
+const fileName = '../virtualdesk/src/utils/currentDashboard.json';
 
 function saveCurrentDashboard(req, res) {
     let newConfig = req.body;

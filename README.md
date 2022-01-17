@@ -2,28 +2,19 @@
 
 ## Project setup
 >NodeJS and npm are required for this application!
+> Please install them first on your machine: https://nodejs.org/en/download/
 > 
->Please install them first on your machine: https://nodejs.org/en/download/
+> In case you want to use the openProgram Feature you also need to have Python installed.
+> 
 
-Then open a terminal(e.g. GitBash, PowerShell, ...) inside the virtualdesk folder and execute the following commands:
+### Install the application
+Open a terminal(e.g. GitBash, PowerShell, ...) inside the virtualdesk folder and execute our install script:
 ```
-npm install
-```
-
-### Compiles and hot-reloads for development
-```
-npm run serve
+./install.sh
 ```
 
-### Compiles and minifies for production
+### Start the application
 ```
-npm run build
+./start.sh
 ```
-
-### Lints and fixes files
-```
-npm run lint
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Now the application is reachable under``` localhost:8080```
