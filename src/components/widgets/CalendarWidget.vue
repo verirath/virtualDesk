@@ -17,8 +17,7 @@
             </small>
             <span class="time"
             >{{ event_information.start_time | formatToHours }} -
-              {{ event_information.end_time | formatToHours }}</span
-            >
+              {{ event_information.end_time | formatToHours }}</span>
             <button @click="removeEvent(event_information)" class="remove">
               <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -109,7 +108,7 @@ export default {
         read_only: false,
         day_starts_at: 0,
         day_ends_at: 24,
-        overlap: true,
+        overlap: false,
         past_event_creation: true
       },
       new_appointment: {
@@ -164,6 +163,7 @@ export default {
 <style lang="scss">
 $green: #00f0b5;
 $red: #f61067;
+
 .kalendar {
   width: 400px;
   height: 350px !important;
@@ -216,14 +216,14 @@ kalendar {
 }
 
 .kalendar > * {
-  background-color: transparent !important;
+  background-color: rgba(186, 170, 220, 0.33) !important;
 }
 .week-navigator {
-  background-color: transparent !important;
+  background-color: rgba(186, 170, 220, 0.45) !important;
 }.sticky-top {
-  background-color: transparent !important;
+  background-color: rgba(186, 170, 220, 0.51) !important;
 }
 ul.kalendar-day {
-  background-color: transparent !important;
+  background-color: rgba(186, 170, 220, 0.65) !important;
 }
 </style>
