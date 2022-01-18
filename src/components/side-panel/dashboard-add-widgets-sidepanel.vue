@@ -38,6 +38,14 @@
         </b-btn>
       </b-col>
       </b-row>
+      <b-row class="addableWidget">
+        <b-col>
+          <b-btn variant="outline-info" @click="addNewEasterEggWidget()">
+            <b-icon icon="egg-fried" variant="warning" class="widgetIcons"></b-icon>
+            Add a Easter Egg Widget
+          </b-btn>
+        </b-col>
+      </b-row>
     </b-container>
 
     <template #footer>
@@ -131,6 +139,17 @@ export default {
       node.id = 'stickyNote';
       node.color = this.generator();
       this.$emit('addStickyNote', node);
+    },
+    addNewEasterEggWidget: function() {
+      const node = {
+        autoPosition:true,
+        minW: 1,
+        minH: 2,
+        noResize:true
+      };
+      node.id = 'easterEgg';
+      node.color = this.generator();
+      this.$emit('addEasterEgg', node);
     },
     generator: function(){
       return '#'+(Math.random()*0xFFFFFF<<0).toString(16);

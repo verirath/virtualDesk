@@ -33,6 +33,7 @@
         @addCalendar="addNewCalendarWidget"
         @addFavorites="addNewFavoritesWidget"
         @addStickyNote="addNewStickyNoteWidget"
+        @addEasterEgg="addNewEasterEggWidget"
         @cancel-add-widgets="cancelAddWidgets"
     >
     </dashboard-add-widgets-sidepanel>
@@ -55,6 +56,7 @@ import Favorites from "../components/widgets/Favorites";
 import CalendarWidget from "../components/widgets/CalendarWidget";
 import axios from "axios";
 import stickyNote from "../components/widgets/stickyNote";
+import easterEgg from "../components/widgets/easterEgg";
 
 const rgb2hex = (rgb) => `#${rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/).slice(1).map(n => parseInt(n, 10).toString(16).padStart(2, '0')).join('')}`;
 
@@ -204,6 +206,10 @@ export default {
       let instance = this.addStickyNoteWidget({options: {color: newWidget.color}});
       this.grid.addWidget(instance.$el, newWidget);
     },
+    addNewEasterEggWidget: function(newWidget) {
+      let instance = this.addEasterEggWidget();
+      this.grid.addWidget(instance.$el, newWidget);
+    },
     addNewCalendarWidget: function(newWidget) {
       let instance = this.addCalendarWidget({options: {viewType: newWidget.viewType}});
       this.grid.addWidget(instance.$el, newWidget);
@@ -240,6 +246,12 @@ export default {
       if(item.options.text) {
         instance.input = item.options.text;
       }
+      instance.$mount();
+      return instance;
+    },
+    addEasterEggWidget: function() {
+      let easterEggComponent = Vue.extend(easterEgg);
+      let instance = new easterEggComponent();
       instance.$mount();
       return instance;
     },
