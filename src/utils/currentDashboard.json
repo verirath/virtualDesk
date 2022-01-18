@@ -1,1 +1,75 @@
-{"items":[{"x":0,"y":0,"w":1,"h":2,"minW":1,"minH":1,"widgetType":"stickyNote","options":{"text":"aD","color":"#687d71"}},{"x":1,"y":5,"w":1,"h":2,"minW":1,"minH":1,"widgetType":"stickyNote","options":{"text":"as","color":"#50659f"}},{"x":3,"y":5,"w":1,"h":2,"minW":1,"minH":1,"widgetType":"stickyNote","options":{"text":"Da","color":"#a33e1a"}},{"x":6,"y":5,"w":1,"h":2,"minW":1,"minH":1,"widgetType":"stickyNote","options":{"text":"dsad","color":"#7a15ac"}},{"x":5,"y":8,"w":1,"h":2,"minW":1,"minH":1,"widgetType":"stickyNote","options":{"text":"aSd","color":"#4c119c"}},{"x":3,"y":9,"w":1,"h":2,"minW":1,"minH":1,"widgetType":"stickyNote","options":{"text":"SDF","color":"#a37cc4"}}]}
+{
+  "items": [
+    {
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 3,
+      "minW": 2,
+      "minH": 2,
+      "widgetType": "clock",
+      "options": {}
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "w": 3,
+      "h": 3,
+      "minW": 3,
+      "minH": 3,
+      "widgetType": "favorites"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "w": 1,
+      "h": 2,
+      "minW": 1,
+      "minH": 1,
+      "widgetType": "stickyNote",
+      "options": {
+        "text": "Some",
+        "color": "#b55f3f"
+      }
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "w": 1,
+      "h": 2,
+      "minW": 1,
+      "minH": 1,
+      "widgetType": "stickyNote",
+      "options": {
+        "text": "Test",
+        "color": "#5e7b16"
+      }
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "w": 1,
+      "h": 2,
+      "minW": 1,
+      "minH": 1,
+      "widgetType": "stickyNote",
+      "options": {
+        "text": "StickyNotes",
+        "color": "#c6c26b"
+      }
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "w": 3,
+      "h": 6,
+      "minW": 3,
+      "minH": 3,
+      "widgetType": "kalendar",
+      "options": {
+        "viewType": "day"
+      }
+    }
+  ],
+  "background": "EdgyCarBackground.jpeg"
+}

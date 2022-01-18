@@ -2,10 +2,9 @@
   <div class="grid-stack-item">
     <div class="custom-grid-stack-item-content">
   <div id="clock">
-    <p class="date">{{ date }}</p>
     <p class="time">{{ time }}</p>
+    <p class="date" v-if="includeDate">{{ date }}</p>
     <p class="text">{{ title }}</p>
-    <b-icon icon="pencil-fill" aria-hidden="true"></b-icon>
   </div>
     </div>
   </div>
@@ -31,6 +30,9 @@ export default {
   props: {
     title: {
       type: String
+    },
+    includeDate: {
+      type: Boolean
     }
   },
   methods: {
@@ -74,7 +76,7 @@ export default {
   }
   .text {
     letter-spacing: 0.1em;
-    font-size: 12px;
+    font-size: 16px;
     padding: 10px 0 0;
   }
 

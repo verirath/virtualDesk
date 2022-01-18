@@ -1,7 +1,8 @@
 module.exports = () => {
 
     return {
-        startLocalProgram: startLocalProgram
+        startLocalProgram: startLocalProgram,
+        savePaths: savePaths
     };
 };
 
@@ -10,7 +11,7 @@ const {PythonShell} =require('python-shell');
 function startLocalProgram(req, res) {
     let options = {
         mode: 'text',
-        scriptPath: './favorites/pythonStartScripts',
+        scriptPath: './virtual-desk-rest-service/favorites/pythonStartScripts',
         pythonOptions: ['-u'], // get print results in real-time
         args: [req.headers.path]
     };
@@ -20,4 +21,19 @@ function startLocalProgram(req, res) {
         res.setHeader("Access-Control-Allow-Origin", "*");
         res.send("")
     });
+}
+
+
+function savePaths(req, res) {
+    const fs = require('fs');
+    const fileName = '../virtualdesk/src/utils/favoritesProgramPaths.json';
+    let newPaths = req.body;
+    fs.writeFile(fileName, JSON.stringify(newPaths), err => {
+        if (err) {
+            console.error(err)
+            res.send("")
+        } else {
+            res.send("")
+        }
+    })
 }

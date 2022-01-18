@@ -10,19 +10,19 @@
         <br>
         <b-row >
           <b-col class="favorite">
-            <img src="../../assets/discord.png" alt="Discord" height="27px" width="33px"/>
+            <img src="../../assets/discord.png" alt="Discord" height="27px" width="33px" @click="startDiscord()"/>
           </b-col>
           <b-col class="favorite">
-            <img class="Picture" src="../../assets/chrome.png" alt="Chrome" height="30px" width="30px"/>
+            <img class="Picture" src="../../assets/chrome.png" alt="Chrome" height="30px" width="30px" @click="startChrome()"/>
           </b-col>
           <b-col class="favorite">
-            <img class="Picture" src="../../assets/IntelliJ_IDEA_Icon.svg.png" alt="IntelliJ" height="30px" width="30px"/>
+            <img class="Picture" src="../../assets/IntelliJ_IDEA_Icon.svg.png" alt="IntelliJ" height="30px" width="30px" @click="startIntellij()"/>
           </b-col>
           <b-col class="favorite">
             <img class="Picture" src="../../assets/Word-logo.svg.png" alt="Microsoft-Word" height="26px" width="30px" @click="startWord()"/>
           </b-col>
           <b-col class="favorite">
-            <img class="Picture" src="../../assets/spotify.png" alt="Spotify" height="25px" width="80px"/>
+            <img class="Picture" src="../../assets/spotify.png" alt="Spotify" height="25px" width="80px" @click="startSpotify()"/>
           </b-col>
         </b-row>
         <br>
@@ -48,6 +48,38 @@ export default {
           .get('http://127.0.0.1:3000/favorites/startProgram', {
             headers: {
               "Path": favoritesProgramPaths.wordPath,
+            }
+          })
+    },
+    startIntellij: function() {
+      this.axios
+          .get('http://127.0.0.1:3000/favorites/startProgram', {
+            headers: {
+              "Path": favoritesProgramPaths.intellijPath,
+            }
+          })
+    },
+    startSpotify: function() {
+      this.axios
+          .get('http://127.0.0.1:3000/favorites/startProgram', {
+            headers: {
+              "Path": favoritesProgramPaths.spotifyPath,
+            }
+          })
+    },
+    startChrome: function() {
+      this.axios
+          .get('http://127.0.0.1:3000/favorites/startProgram', {
+            headers: {
+              "Path": favoritesProgramPaths.chromePath,
+            }
+          })
+    },
+    startDiscord: function() {
+      this.axios
+          .get('http://127.0.0.1:3000/favorites/startProgram', {
+            headers: {
+              "Path": favoritesProgramPaths.discordPath,
             }
           })
     }

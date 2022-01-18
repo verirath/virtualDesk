@@ -97,11 +97,16 @@ export default {
   components: {
     Kalendar,
   },
+  props: {
+    viewType: {
+      type: String
+    },
+  },
   data() {
     return {
       events: [],
       calendar_settings: {
-        view_type: 'day',
+        view_type: this.viewType,
         style: 'material_design',
         cell_height: 25,
         current_day: new Date(),
@@ -116,6 +121,14 @@ export default {
         description: null
       },
     };
+  },
+  watch: {
+    viewType: {
+      immediate: true,
+      handler (newVal) {
+        this.calendar_settings.view_type = newVal;
+      }
+    },
   },
   created() {
     Vue.filter('formatToHours', (value) => {

@@ -68,16 +68,13 @@ export default {
       grid:null,
       sidePanelState:"closed",
       backgroundColor: '#64a5d4',
+      backgroundImagePath:""
     }
   },
-  items: [
-    { x: 2, y: 1, h: 2 },
-    { x: 2, y: 4, w: 3},
-    { x: 4, y: 2},
-    { x: 3, y: 1, h: 2 },
-    { x: 0, y: 6, w: 2, h: 2 }
-  ],
-  mounted: function () {
+  created: function() {
+    this.backgroundImagePath = dashboardKonfig.background;
+  },
+  mounted() {
     // Provides access to the GridStack instance across the Vue component.
     this.grid = GridStack.init({
       float: true,
@@ -92,7 +89,9 @@ export default {
         appendTo: 'body',
         helper: 'clone'
       },
+      removable: '#trash'
     });
+
     if(dashboardKonfig.items) {
       for (let item of dashboardKonfig.items) {
         const node = {
@@ -113,7 +112,7 @@ export default {
               instance = this.addFavoritesWidget();
               break;
           case "kalendar":
-              instance = this.addCalendarWidget();
+              instance = this.addCalendarWidget(item);
               break;
           case "stickyNote":
               instance = this.addStickyNoteWidget(item);
@@ -122,6 +121,9 @@ export default {
         this.grid.addWidget(instance.$el, node);
       }
     }
+    let gridElement = document.getElementsByClassName("grid-stack")[0];
+
+    gridElement.style.backgroundImage  = 'url("http://localhost:3000/dashboard/getBackground/'+this.backgroundImagePath+'")';
     this.disableGrid();
   },
   methods: {
@@ -162,25 +164,40 @@ export default {
           widgetType: item.id
         };
 
-        if(item.id == "stickyNote") {
-          let domElement = document.getElementsByTagName("textarea")[currentSticky];
-          let data = domElement.value;
-          let color = rgb2hex(domElement.style.backgroundColor);
-          itemToAdd.options = {
-            "text": data,
-            "color": color
-          }
-          currentSticky++;
+        switch(item.id) {
+          case "clock":
+            itemToAdd.options = {
+              "title": item.title,
+              "includeDate": item.includeDate
+            }
+            break;
+          case "kalendar":
+            itemToAdd.options = {
+              "viewType": item.viewType
+            };
+            break;
+          case "stickyNote":
+            var domElement = document.getElementsByTagName("textarea")[currentSticky];
+            var data = domElement.value;
+            var color = rgb2hex(domElement.style.backgroundColor);
+            itemToAdd.options = {
+              "text": data,
+              "color": color
+            };
+            currentSticky++;
+            break;
         }
+
         json.items.push(itemToAdd);
       }
+      json.background = this.backgroundImagePath;
       await axios.post("http://127.0.0.1:3000/dashboard/saveCurrentDashboard", json);
       this.cancelDashboardEinstellungen();
     },
 
     /** Grid methods **/
     addNewClockWidget: function(newWidget) {
-      let instance = this.addClockWidget({options: {title: "Default Clock Title"}});
+      let instance = this.addClockWidget({options: {title: newWidget.title, includeDate: newWidget.includeDate}});
       this.grid.addWidget(instance.$el, newWidget);
     },
     addNewStickyNoteWidget: function(newWidget) {
@@ -188,10 +205,11 @@ export default {
       this.grid.addWidget(instance.$el, newWidget);
     },
     addNewCalendarWidget: function(newWidget) {
-      let instance = this.addCalendarWidget();
+      let instance = this.addCalendarWidget({options: {viewType: newWidget.viewType}});
       this.grid.addWidget(instance.$el, newWidget);
     },
-    addNewFavoritesWidget: function(newWidget) {
+    addNewFavoritesWidget: async function (newWidget) {
+      await axios.post("http://127.0.0.1:3000/favorites/savePaths", newWidget.paths);
       let instance = this.addFavoritesWidget();
       this.grid.addWidget(instance.$el, newWidget);
     },
@@ -208,6 +226,7 @@ export default {
       let instance = new clockComponent();
       if(item.options) {
         instance.title = item.options.title;
+        instance.includeDate = item.options.includeDate;
       }
       instance.$mount();
       return instance;
@@ -230,9 +249,12 @@ export default {
       instance.$mount();
       return instance;
     },
-    addCalendarWidget: function() {
+    addCalendarWidget: function(item) {
       let calendarComponent = Vue.extend(CalendarWidget);
       let instance = new calendarComponent();
+      if(item.options) {
+        instance.viewType = item.options.viewType;
+      }
       instance.$mount();
       return instance;
     }
@@ -244,7 +266,6 @@ export default {
 
 .grid-stack {
   width: 100vm;
-  background-image: url("../assets/defaultBG.png");
   opacity: .9;
 }
 .grid-stack-item-content {
@@ -257,6 +278,7 @@ export default {
   text-decoration: none;
   color: inherit;
 }
+
 
 .dashboardToolbar {
   position: absolute;

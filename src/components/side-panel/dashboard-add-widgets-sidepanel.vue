@@ -8,7 +8,7 @@
     <b-container fluid class="Row">
       <b-row class="addableWidget">
         <b-col>
-          <b-btn variant="outline-info" @click="addNewClockWidget()">
+          <b-btn variant="outline-info" @click="openClockConfigSidePanel()">
             <b-icon icon="clock" variant="warning" class="widgetIcons"></b-icon>
             Add a clock Widget
           </b-btn>
@@ -16,7 +16,7 @@
       </b-row>
       <b-row class="addableWidget">
         <b-col>
-          <b-btn variant="outline-info" @click="addNewCalendarWidget()">
+          <b-btn variant="outline-info" @click="openCalendarConfigSidePanel()">
             <b-icon icon="calendar" variant="warning" class="widgetIcons"></b-icon>
             Add a Calendar Widget
           </b-btn>
@@ -24,7 +24,7 @@
       </b-row>
       <b-row class="addableWidget">
         <b-col>
-          <b-btn variant="outline-info" @click="addNewFavoritesWidget()">
+          <b-btn variant="outline-info" @click="openFavoritesConfigSidePanel()">
             <b-icon icon="app-indicator" variant="warning" class="widgetIcons"></b-icon>
             Add a Favorites Widget
           </b-btn>
@@ -45,13 +45,36 @@
         <b-button size="md" variant="info" @click="$emit('cancel-add-widgets')">Close</b-button>
       </div>
     </template>
+    <clock-widget-config-sidepanel
+        :visible="sidePanelState == 'clockConfig'"
+        @addConfiguredClock="addNewClockWidget"
+        @closeClockWidgetConfigurator="closeClockWidgetConfigurator"
+        ></clock-widget-config-sidepanel>
+
+    <calendar-widget-config-sidepanel
+        :visible="sidePanelState == 'calendarConfig'"
+        @addConfiguredCalendar="addNewCalendarWidget"
+        @closeCalendarWidgetConfigurator="closeCalendarWidgetConfigurator"
+    ></calendar-widget-config-sidepanel>
+
+    <favorites-widget-config-sidepanel
+        :visible="sidePanelState == 'favoritesConfig'"
+        @addConfiguredFavorites="addNewFavoritesWidget"
+        @closeFavoritesWidgetConfigurator="closeFavoritesWidgetConfigurator"
+    >
+
+    </favorites-widget-config-sidepanel>
   </b-sidebar>
 </template>
 
 <script>
+
+import ClockWidgetConfigSidepanel from "./config-side-panels/clock-widget-config-sidepanel";
+import CalendarWidgetConfigSidepanel from "./config-side-panels/calendar-widget-config-sidepanel";
+import FavoritesWidgetConfigSidepanel from "./config-side-panels/favorites-widget-config-sidepanel";
 export default {
   name: "dashboard-add-widgets-sidepanel",
-  components: {},
+  components: {FavoritesWidgetConfigSidepanel, CalendarWidgetConfigSidepanel, ClockWidgetConfigSidepanel},
   props: {
     visible: {
       type: Boolean
@@ -59,42 +82,51 @@ export default {
   },
   data() {
     return {
-      count: 0
+      count: 0,
+      sidePanelState:"closed",
     }
   },
   methods: {
-    addNewClockWidget: function () {
+    addNewClockWidget: function (configurationDetails) {
+      this.closeClockWidgetConfigurator();
       const node = {
         autoPosition:true,
         minW: 2,
         minH: 3
       };
+      node.title = configurationDetails.title;
+      node.includeDate = configurationDetails.includeDate;
       node.id = 'clock';
       this.$emit('addClock', node);
     },
-    addNewCalendarWidget: function () {
+    addNewCalendarWidget: function (configurationDetails) {
+      this.closeCalendarWidgetConfigurator();
       const node = {
         autoPosition:true,
-        minW: 6,
-        minH: 5
+        minW: 3,
+        minH: 6
       };
       node.id = 'kalendar';
+      node.viewType = configurationDetails.viewType;
       this.$emit('addCalendar', node);
     },
-    addNewFavoritesWidget: function () {
+    addNewFavoritesWidget: function (configurationDetails) {
+      this.closeFavoritesWidgetConfigurator();
       const node = {
         autoPosition:true,
         minW: 3,
         minH: 3
       };
       node.id = 'favorites';
+      node.paths = configurationDetails;
       this.$emit('addFavorites', node);
     },
     addNewStickyNoteWidget: function () {
       const node = {
         autoPosition:true,
         minW: 1,
-        minH: 2
+        minH: 2,
+        noResize:true
       };
       node.id = 'stickyNote';
       node.color = this.generator();
@@ -102,6 +134,24 @@ export default {
     },
     generator: function(){
       return '#'+(Math.random()*0xFFFFFF<<0).toString(16);
+    },
+    openClockConfigSidePanel: function () {
+      this.sidePanelState = "clockConfig";
+    },
+    openCalendarConfigSidePanel: function () {
+      this.sidePanelState = "calendarConfig";
+    },
+    openFavoritesConfigSidePanel: function () {
+      this.sidePanelState = "favoritesConfig";
+    },
+    closeClockWidgetConfigurator: function() {
+      this.sidePanelState = "closed";
+    },
+    closeCalendarWidgetConfigurator: function() {
+      this.sidePanelState = "closed";
+    },
+    closeFavoritesWidgetConfigurator: function() {
+      this.sidePanelState = "closed";
     }
   }
 }
