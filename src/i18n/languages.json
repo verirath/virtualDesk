@@ -1,0 +1,34 @@
+{
+  "en": {
+    "message": {
+      "settingsHeader": "This is the settings page",
+      "backgroundPicker": "Select the background of your dashboard:",
+      "languagePicker": "Select the language of your dashboard:",
+      "saveSettings": "Save Dashboard Settings"
+    }
+  },
+  "de": {
+    "setting": {
+      "settingsHeader": "Das sind die Einstellungen",
+      "backgroundPicker": "Wähle den Hintergrund für dein Dashboard",
+      "languagePicker": "Wähle die Sprache für dein Dashboard",
+      "saveSettings": "Speicher die Einstellungen"
+    }
+  },
+  "it": {
+    "setting": {
+      "settingsHeader": "Questa è la pagina delle impostazioni",
+      "backgroundPicker": "Scegli lo sfondo per il tuo cruscotto",
+      "languagePicker": "Scegli la lingua del tuo cruscotto",
+      "saveSettings": "Salvare le impostazioni"
+    }
+  },
+  "fr": {
+    "setting": {
+      "settingsHeader": "Voici les paramètres",
+      "backgroundPicker": "Choisis l'arrière-plan de ton tableau de bord",
+      "languagePicker": "Choisis la langue de ton tableau de bord",
+      "saveSettings": "Enregistre les paramètres"
+    }
+  }
+}
